@@ -12,6 +12,7 @@ import enrollmentRoutes from "./routes/enrollmentRoutes.js";
 import accessCodeRoutes from "./routes/accessCodeRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
+import flashcardRoutes from "./routes/flashcardRoutes.js";
 import {
   globalErrorHandler,
   notFoundHandler,
@@ -49,6 +50,7 @@ app.use("/api/enrollments", enrollmentRoutes);
 app.use("/api/access-codes", accessCodeRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/flashcards", flashcardRoutes);
 app.use(notFoundHandler);
 app.use(globalErrorHandler);
 
