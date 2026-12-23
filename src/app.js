@@ -9,6 +9,9 @@ import resourceRoutes from "./routes/resourceRoutes.js";
 import uploadRoutes from "./routes/uploadRoutes.js";
 import paymentRoutes from "./routes/paymentRoutes.js";
 import enrollmentRoutes from "./routes/enrollmentRoutes.js";
+import accessCodeRoutes from "./routes/accessCodeRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
+import dashboardRoutes from "./routes/dashboardRoutes.js";
 import {
   globalErrorHandler,
   notFoundHandler,
@@ -43,6 +46,9 @@ app.use("/api/resources", resourceRoutes);
 app.use("/api/upload", uploadRoutes);
 app.use("/api/payments", paymentRoutes);
 app.use("/api/enrollments", enrollmentRoutes);
+app.use("/api/access-codes", accessCodeRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 app.use(notFoundHandler);
 app.use(globalErrorHandler);
 
