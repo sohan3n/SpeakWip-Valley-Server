@@ -4,6 +4,8 @@ import morgan from "morgan";
 import { corsMiddleware } from "./config/cors.js";
 import { env } from "./config/env.js";
 import authRoutes from "./routes/authRoutes.js";
+import courseRoutes from "./routes/courseRoutes.js";
+import resourceRoutes from "./routes/resourceRoutes.js";
 import {
   globalErrorHandler,
   notFoundHandler,
@@ -33,6 +35,8 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/courses", courseRoutes);
+app.use("/api/resources", resourceRoutes);
 app.use(notFoundHandler);
 app.use(globalErrorHandler);
 
