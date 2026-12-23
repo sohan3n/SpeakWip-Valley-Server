@@ -7,6 +7,8 @@ import authRoutes from "./routes/authRoutes.js";
 import courseRoutes from "./routes/courseRoutes.js";
 import resourceRoutes from "./routes/resourceRoutes.js";
 import uploadRoutes from "./routes/uploadRoutes.js";
+import paymentRoutes from "./routes/paymentRoutes.js";
+import enrollmentRoutes from "./routes/enrollmentRoutes.js";
 import {
   globalErrorHandler,
   notFoundHandler,
@@ -39,6 +41,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/courses", courseRoutes);
 app.use("/api/resources", resourceRoutes);
 app.use("/api/upload", uploadRoutes);
+app.use("/api/payments", paymentRoutes);
+app.use("/api/enrollments", enrollmentRoutes);
 app.use(notFoundHandler);
 app.use(globalErrorHandler);
 

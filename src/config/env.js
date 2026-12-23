@@ -23,4 +23,11 @@ export const env = {
   cloudinaryCloudName: process.env.CLOUDINARY_CLOUD_NAME || "",
   cloudinaryApiKey: process.env.CLOUDINARY_API_KEY || "",
   cloudinaryApiSecret: process.env.CLOUDINARY_API_SECRET || "",
+  serverUrl: (process.env.SERVER_URL || `http://localhost:${process.env.PORT || 5000}`).replace(/\/$/, ""),
+  stripeSecretKey: process.env.STRIPE_SECRET_KEY || "",
+  sslczStoreId: process.env.SSLCZ_STORE_ID || "",
+  sslczStorePass: process.env.SSLCZ_STORE_PASS || "",
+  sslczIsLive: process.env.SSLCZ_IS_LIVE === "true",
+  toolsPassPriceBDT: Number(process.env.TOOLS_PASS_PRICE_BDT) || 499,
+  toolsPassPriceUSD: Number(process.env.TOOLS_PASS_PRICE_USD) || 5,
 };
