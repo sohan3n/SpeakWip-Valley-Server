@@ -6,6 +6,7 @@ import { env } from "./config/env.js";
 import authRoutes from "./routes/authRoutes.js";
 import courseRoutes from "./routes/courseRoutes.js";
 import resourceRoutes from "./routes/resourceRoutes.js";
+import uploadRoutes from "./routes/uploadRoutes.js";
 import {
   globalErrorHandler,
   notFoundHandler,
@@ -37,6 +38,7 @@ app.get("/api/health", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/courses", courseRoutes);
 app.use("/api/resources", resourceRoutes);
+app.use("/api/upload", uploadRoutes);
 app.use(notFoundHandler);
 app.use(globalErrorHandler);
 
