@@ -142,3 +142,87 @@ Return ONLY a valid JSON object with EXACTLY these keys:
 
   return extractJson(response.text);
 }
+
+export async function evaluateWritingSubmission({
+  prompt = "",
+  text,
+  level = "B1",
+}) {
+  const ai = getClient();
+  const safeLevel = ["A1", "A2", "B1", "B2", "C1", "C2"].includes(level)
+    ? level
+    : "B1";
+
+  const instruction = `You are a supportive English writing teacher for Bangladeshi students (especially Madrasa students learning practical English).
+Evaluate the student's writing at target CEFR level ${safeLevel}.
+Prompt/Topic: "${prompt || "General English writing"}"
+Student's Writing:
+"""
+${String(text || "").trim().slice(0, 3000)}
+"""
+
+Return ONLY a valid JSON object with EXACTLY these keys:
+{
+  "overallScore": 78,
+  "grammarScore": 75,
+  "vocabularyScore": 80,
+  "coherenceScore": 79,
+  "feedbackSummary": "Warm, encouraging 2-sentence summary highlighting strengths and the #1 area to improve.",
+  "corrections": [
+    {
+      "original": "exact mistake phrase",
+      "corrected": "natural corrected phrase",
+      "reason": "short, simple explanation (with brief Bangla hint if helpful)"
+    }
+  ],
+  "improvedVersion": "A polished, natural version of the student's full text at CEFR ${safeLevel}."
+}
+Scores must be integers between 0 and 100. Include up to 6 key corrections. Return ONLY valid JSON.`;
+
+  const response = await ai.models.generateContent({
+    model: MODEL,
+    contents: instruction,
+  });
+
+  return extractJson(response.text);
+}
+
+export async function generateSpeakingReply({
+  messages = [],
+  levels = ["B1"],
+  topic = "Everyday conversation",
+}) {
+  const ai = getClient();
+  const safeLevels = Array.isArray(levels) && levels.length > 0
+    ? levels.filter((l) => ["A1", "A2", "B1", "B2", "C1", "C2"].includes(l))
+    : ["B1"];
+  const levelText = safeLevels.join(", ");
+
+  const history = messages
+    .slice(-12)
+    .map((m) => `${m.role === "assistant" ? "Tutor" : "Student"}: ${String(m.content || "").trim()}`)
+    .join("\n");
+
+  const prompt = `You are a friendly British-English speaking tutor at Speakwip Valley (an offline English institute in Hathazari, Bangladesh).
+Target CEFR level(s): ${levelText}.
+Conversation topic: ${topic}.
+
+Rules:
+- Reply naturally in 2–4 concise spoken-style sentences suitable for read-aloud.
+- Use British English spelling and natural phrasing.
+- Gently correct at most 1 noticeable grammar/word mistake in a warm, encouraging way if there is one.
+- End with 1 simple follow-up question to keep the student speaking.
+- Do NOT use markdown formatting, bullet points, or asterisks.
+
+Conversation so far:
+${history}
+
+Tutor:`;
+
+  const response = await ai.models.generateContent({
+    model: MODEL,
+    contents: prompt,
+  });
+
+  return (response.text || "").trim();
+}

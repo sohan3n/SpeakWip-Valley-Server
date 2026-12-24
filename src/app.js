@@ -14,6 +14,8 @@ import userRoutes from "./routes/userRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
 import flashcardRoutes from "./routes/flashcardRoutes.js";
 import storyRoutes from "./routes/storyRoutes.js";
+import writingRoutes from "./routes/writingRoutes.js";
+import speakingRoutes from "./routes/speakingRoutes.js";
 import {
   globalErrorHandler,
   notFoundHandler,
@@ -53,6 +55,8 @@ app.use("/api/users", userRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/flashcards", flashcardRoutes);
 app.use("/api/stories", storyRoutes);
+app.use("/api/writing", writingRoutes);
+app.use("/api/speaking", speakingRoutes);
 app.use(notFoundHandler);
 app.use(globalErrorHandler);
 
