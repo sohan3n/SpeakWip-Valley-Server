@@ -22,7 +22,9 @@ export function extractJson(rawText) {
 }
 
 export async function enrichVocabularyWords(words) {
-  const cleaned = [...new Set(words.map((w) => String(w).trim()).filter(Boolean))].slice(0, 20);
+  const cleaned = [
+    ...new Set(words.map((w) => String(w).trim()).filter(Boolean)),
+  ].slice(0, 20);
   if (cleaned.length === 0) return [];
 
   const ai = getClient();
@@ -72,5 +74,71 @@ No extra commentary.`;
 
   const parsed = extractJson(response.text);
   if (!Array.isArray(parsed)) return [];
-  return parsed.map((w) => String(w).trim()).filter(Boolean).slice(0, 15);
+  return parsed
+    .map((w) => String(w).trim())
+    .filter(Boolean)
+    .slice(0, 15);
+}
+
+export async function generateStoryContent({ topic, level = "B1" }) {
+  const ai = getClient();
+  const safeLevel = ["A1", "A2", "B1", "B2", "C1", "C2"].includes(level)
+    ? level
+    : "B1";
+
+  const prompt = `Write an engaging, culturally respectful short English reading story for Bengali-speaking students at CEFR level ${safeLevel} about the topic: "${topic}".
+Return ONLY a valid JSON object with EXACTLY these keys:
+{
+  "title": "Short engaging title",
+  "level": "${safeLevel}",
+  "topic": "${topic}",
+  "paragraphs": ["paragraph 1", "paragraph 2", "paragraph 3", "paragraph 4"],
+  "vocabulary": [
+    { "word": "example", "banglaMeaning": "উদাহরণ" }
+  ],
+  "quiz": [
+    {
+      "question": "Comprehension question?",
+      "options": ["Option A", "Option B", "Option C", "Option D"],
+      "answerIndex": 0,
+      "explanation": "Brief explanation referencing the story."
+    }
+  ]
+}
+Include 5 key vocabulary items and 3–4 multiple-choice quiz questions. Do not add any text outside the JSON.`;
+
+  const response = await ai.models.generateContent({
+    model: MODEL,
+    contents: prompt,
+  });
+
+  return extractJson(response.text);
+}
+
+export async function translateSelectionToBangla({ text, context = "" }) {
+  const ai = getClient();
+  const snippet = String(text || "")
+    .trim()
+    .slice(0, 400);
+  const ctx = String(context || "")
+    .trim()
+    .slice(0, 500);
+
+  const prompt = `Translate this selected English word or short phrase into natural, accurate Bangla for a Bangladeshi student.
+Selected text: "${snippet}"
+Context sentence (optional): "${ctx}"
+
+Return ONLY a valid JSON object with EXACTLY these keys:
+{
+  "original": "${snippet.replace(/"/g, "'")}",
+  "bangla": "natural Bangla translation",
+  "note": "very short 5-10 word usage tip in English (optional)"
+}`;
+
+  const response = await ai.models.generateContent({
+    model: MODEL,
+    contents: prompt,
+  });
+
+  return extractJson(response.text);
 }
