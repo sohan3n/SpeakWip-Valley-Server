@@ -19,7 +19,7 @@ export async function createStripeCheckoutSession({
 
   return stripe.checkout.sessions.create({
     mode: "payment",
-    payment_method_types: ["card"],
+    allowed_payment_method_types: ["card"],
     customer_email: customerEmail,
     line_items: [
       {
