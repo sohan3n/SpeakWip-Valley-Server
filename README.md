@@ -2,6 +2,10 @@
 
 Express + MongoDB backend API powering the **Speakwip Valley** companion web app — auth, RBAC, dual sandbox payments, and the AI-powered 4-skills Practice Studio.
 
+## 🎯 Context
+
+Speakwip Valley is a 100% offline English learning institute in **Hathazari, Chattogram, Bangladesh** (serving especially Madrasa students). This backend extends those offline cohorts with structured course enrollment, dual sandbox payments, role-based dashboards, and AI practice tools. It serves exactly **3 roles** — **Student** (default on signup: enrollments, payment tracking, gated Practice Studio), **Instructor** (courses/resources CRUD + enrollment status management), and **Admin** (user & role management, block/unblock with instant cutoff, cohort access codes, full payments ledger). Feature details and the client-side UX live in the [Client README](https://github.com/sohan3n/SpeakWip-Valley-Client).
+
 ## 🔗 Live API & Health Check
 
 | | |
